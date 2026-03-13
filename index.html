@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Parking System | Arduino Uno Project</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon"><i class="fas fa-microchip"></i></span>
+        <span class="logo-text">SmartPark<span class="accent">.</span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#components" class="nav-link">Components</a></li>
+        <li><a href="#working" class="nav-link">Working</a></li>
+        <li><a href="#circuit" class="nav-link">Circuit</a></li>
+        <li><a href="#code" class="nav-link">Code</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#applications" class="nav-link">Applications</a></li>
+        <li><a href="#cost" class="nav-link">Cost</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="badge-dot"></span> University Engineering Project</div>
+      <h1 class="hero-title">
+        Smart Parking System
+        <span class="hero-title-accent">Using Arduino Uno</span>
+      </h1>
+      <p class="hero-subtitle">
+        Automated parking gate control using ultrasonic sensors, servo motors, and LCD display — reducing congestion and enabling smart city infrastructure.
+      </p>
+      <div class="hero-actions">
+        <a href="#about" class="btn btn-primary">
+          <i class="fas fa-rocket"></i> Explore Project
+        </a>
+        <a href="#code" class="btn btn-outline">
+          <i class="fas fa-code"></i> View Code
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-val">8+</span><span class="stat-label">Components</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-val">5</span><span class="stat-label">Working Steps</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-val">100%</span><span class="stat-label">Automated</span></div>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <div class="arduino-visual">
+        <div class="arduino-board">
+          <div class="board-label">ARDUINO UNO</div>
+          <div class="board-pins">
+            <div class="pin-row digital">
+              <span class="pin-label">DIGITAL</span>
+              <div class="pins">
+                <span class="pin" style="--d:0.1s"></span><span class="pin" style="--d:0.2s"></span>
+                <span class="pin" style="--d:0.3s"></span><span class="pin" style="--d:0.4s"></span>
+                <span class="pin" style="--d:0.5s"></span><span class="pin" style="--d:0.6s"></span>
+              </div>
+            </div>
+            <div class="pin-row analog">
+              <span class="pin-label">ANALOG</span>
+              <div class="pins">
+                <span class="pin" style="--d:0.7s"></span><span class="pin" style="--d:0.8s"></span>
+                <span class="pin" style="--d:0.9s"></span><span class="pin" style="--d:1.0s"></span>
+              </div>
+            </div>
+          </div>
+          <div class="board-chip"><i class="fas fa-microchip"></i></div>
+        </div>
+        <div class="hero-components">
+          <div class="hc sensor-card float-1"><i class="fas fa-satellite-dish"></i><span>Ultrasonic</span></div>
+          <div class="hc servo-card float-2"><i class="fas fa-sync-alt"></i><span>Servo</span></div>
+          <div class="hc lcd-card float-3"><i class="fas fa-tv"></i><span>LCD 16x2</span></div>
+          <div class="hc led-card-r float-4"><i class="fas fa-circle"></i><span>LED</span></div>
+          <div class="hc led-card-g float-5"><i class="fas fa-circle"></i><span>LED</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow"><i class="fas fa-chevron-down"></i></div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag"><i class="fas fa-info-circle"></i> About Project</span>
+        <h2 class="section-title">What is a <span class="accent-text">Smart Parking System?</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card reveal" style="--delay:0.1s">
+          <div class="about-icon"><i class="fas fa-parking"></i></div>
+          <h3>Smart Parking</h3>
+          <p>A smart parking system uses electronic sensors and microcontrollers to automate vehicle entry/exit at parking facilities — eliminating the need for manual gate operators and reducing waiting time for drivers.</p>
+        </div>
+        <div class="about-card reveal" style="--delay:0.2s">
+          <div class="about-icon"><i class="fas fa-robot"></i></div>
+          <h3>Why Automation?</h3>
+          <p>Manual parking management is prone to human error, slow throughput, and high operational costs. Automation enables 24/7 operation, accurate vehicle detection, real-time slot availability, and a significantly improved user experience.</p>
+        </div>
+        <div class="about-card reveal" style="--delay:0.3s">
+          <div class="about-icon"><i class="fas fa-microchip"></i></div>
+          <h3>Arduino Control</h3>
+          <p>The Arduino Uno acts as the brain of the system — reading ultrasonic distance data, controlling the servo-operated gate, updating the LCD display with parking status, and toggling LEDs to signal availability in real time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMPONENTS SECTION ===== -->
+  <section id="components" class="section section-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag"><i class="fas fa-tools"></i> Hardware</span>
+        <h2 class="section-title">Project <span class="accent-text">Components</span></h2>
+        <p class="section-sub">All hardware components used to build the Smart Parking System</p>
+      </div>
+      <div class="components-grid">
+
+        <div class="comp-card reveal" style="--delay:0.05s">
+          <div class="comp-icon-wrap arduino-color">
+            <i class="fas fa-microchip"></i>
+          </div>
+          <div class="comp-img-placeholder">
+            <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="10" width="110" height="60" rx="4" fill="#007fff22" stroke="#00d4ff" stroke-width="1.5"/>
+              <rect x="15" y="20" width="35" height="25" rx="2" fill="#0ff2" stroke="#00d4ff" stroke-width="1"/>
+              <circle cx="80" cy="40" r="12" fill="#007fff33" stroke="#00d4ff" stroke-width="1"/>
+              <text x="60" y="68" font-size="7" fill="#00d4ff" text-anchor="middle" font-family="monospace">ARDUINO UNO</text>
+              <line x1="5" y1="25" x2="0" y2="25" stroke="#39ff14" stroke-width="2"/>
+              <line x1="5" y1="35" x2="0" y2="35" stroke="#39ff14" stroke-width="2"/>
+              <line x1="5" y1="45" x2="0" y2="45" stroke="#39ff14" stroke-width="2"/>
+            </svg>
+          </div>
+          <h4>Arduino Uno</h4>
+          <p>The main microcontroller board (ATmega328P) that processes sensor data and controls all output devices in the system.</p>
+        </div>
+
+        <div class="comp-card reveal" style="--delay:0.1s">
+          <div class="comp-icon-wrap sensor-color">
+            <i class="fas fa-satellite-dish"></i>
+          </div>
+          <div class="comp-img-placeholder">
+            <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+              <rect x="25" y="20" width="70" height="40" rx="3" fill="#39ff1422" stroke="#39ff14" stroke-width="1.5"/>
+              <circle cx="45" cy="40" r="8" fill="#39ff1433" stroke="#39ff14" stroke-width="1"/>
+              <circle cx="75" cy="40" r="8" fill="#39ff1433" stroke="#39ff14" stroke-width="1"/>
+              <text x="60" y="15" font-size="7" fill="#39ff14" text-anchor="middle" font-family="monospace">HC-SR04</text>
+              <line x1="55" y1="60" x2="55" y2="72" stroke="#39ff14" stroke-width="1.5"/>
+              <line x1="65" y1="60" x2="65" y2="72" stroke="#39ff14" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h4>Ultrasonic Sensor HC-SR04</h4>
+          <p>Emits ultrasonic pulses and measures echo time to detect vehicle presence within 2–400 cm range with ±3mm accuracy.</p>
+        </div>
+
+        <div class="comp-card reveal" style="--delay:0.15s">
+          <div class="comp-icon-wrap servo-color">
+            <i class="fas fa-sync-alt"></i>
+          </div>
+          <div class="comp-img-placeholder">
+            <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+              <rect x="30" y="15" width="60" height="45" rx="5" fill="#ff6b0022" stroke="#ff6b00" stroke-width="1.5"/>
+              <circle cx="60" cy="37" r="14" fill="#ff6b0033" stroke="#ff6b00" stroke-width="1.5"/>
+              <line x1="60" y1="37" x2="72" y2="28" stroke="#ff6b00" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="60" y="68" font-size="7" fill="#ff6b00" text-anchor="middle" font-family="monospace">SG90 SERVO</text>
+            </svg>
+          </div>
+          <h4>Servo Motor (SG90)</h4>
+          <p>Rotates the parking gate arm between 0° (closed) and 90° (open) based on Arduino PWM signals for smooth gate control.</p>
+        </div>
+
+        <div class="comp-card reveal" style="--delay:0.2s">
+          <div class="comp-icon-wrap lcd-color">
+            <i class="fas fa-tv"></i>
+          </div>
+          <div class="comp-img-placeholder">
+            <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="15" width="100" height="40" rx="3" fill="#00d4ff22" stroke="#00d4ff" stroke-width="1.5"/>
+              <rect x="15" y="20" width="90" height="30" rx="2" fill="#001a2e"/>
+              <text x="60" y="33" font-size="6" fill="#39ff14" text-anchor="middle" font-family="monospace">WELCOME!</text>
+              <text x="60" y="43" font-size="6" fill="#39ff14" text-anchor="middle" font-family="monospace">PARKING: 3 FREE</text>
+              <text x="60" y="62" font-size="6" fill="#00d4ff" text-anchor="middle" font-family="monospace">LCD 16x2 I2C</text>
+            </svg>
+          </div>
+          <h4>LCD Display 16x2</h4>
+          <p>Displays real-time parking status messages such as available slots, "WELCOME", "PARKING FULL" using I2C interface.</p>
+        </div>
+
+        <div class="comp-card reveal" style="--delay:0.25s">
+          <div class="comp-icon-wrap red-led-color">
+            <i class="fas fa-circle"></i>
+          </div>
+          <div class="comp-img-placeholder">
+            <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="60" cy="35" rx="18" ry="22" fill="#ff003322" stroke="#ff0033" stroke-width="1.5"/>
+              <ellipse cx="60" cy="28" rx="10" ry="8" fill="#ff003344"/>
+              <line x1="52" y1="57" x2="48" y2="72" stroke="#ff0033" stroke-width="2"/>
+              <line x1="68" y1="57" x2="72" y2="72" stroke="#888" stroke-width="2"/>
+              <text x="60" y="15" font-size="7" fill="#ff0033" text-anchor="middle" font-family="monospace">RED LED</text>
+            </svg>
+          </div>
+          <h4>Red LED</h4>
+          <p>Indicates that the parking lot is <strong>full</strong> or the gate is closed. Provides instant visual feedback to drivers approaching the lot.</p>
+        </div>
+
+        <div class="comp-card reveal" style="--delay:0.3s">
+          <div class="comp-icon-wrap green-led-color">
+            <i class="fas fa-circle"></i>
+          </div>
+          <div class="comp-img-placeholder">
+            <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="60" cy="35" rx="18" ry="22" fill="#39ff1422" stroke="#39ff14" stroke-width="1.5"/>
+              <ellipse cx="60" cy="28" rx="10" ry="8" fill="#39ff1444"/>
+              <line x1="52" y1="57" x2="48" y2="72" stroke="#39ff14" stroke-width="2"/>
+              <line x1="68" y1="57" x2="72" y2="72" stroke="#888" stroke-width="2"/>
+              <text x="60" y="15" font-size="7" fill="#39ff14" text-anchor="middle" font-family="monospace">GREEN LED</text>
+            </svg>
+          </div>
+          <h4>Green LED</h4>
+          <p>Signals that parking slots are <strong>available</strong> and the gate is open. Works in tandem with the Red LED for clear status indication.</p>
+        </div>
+
+        <div class="comp-card reveal" style="--delay:0.35s">
+          <div class="comp-icon-wrap bread-color">
+            <i class="fas fa-grip-horizontal"></i>
+          </div>
+          <div class="comp-img-placeholder">
+            <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="15" width="100" height="50" rx="3" fill="#ffffff11" stroke="#aaa" stroke-width="1.5"/>
+              <line x1="60" y1="15" x2="60" y2="65" stroke="#555" stroke-width="1" stroke-dasharray="3,2"/>
+              <text x="60" y="10" font-size="6" fill="#aaa" text-anchor="middle" font-family="monospace">BREADBOARD</text>
+              <!-- dots -->
+              <circle cx="25" cy="28" r="2" fill="#39ff14"/><circle cx="35" cy="28" r="2" fill="#39ff14"/>
+              <circle cx="45" cy="28" r="2" fill="#39ff14"/><circle cx="75" cy="28" r="2" fill="#00d4ff"/>
+              <circle cx="85" cy="28" r="2" fill="#00d4ff"/><circle cx="95" cy="28" r="2" fill="#00d4ff"/>
+              <circle cx="25" cy="38" r="2" fill="#ff0033"/><circle cx="35" cy="38" r="2" fill="#ff0033"/>
+              <circle cx="75" cy="38" r="2" fill="#ff6b00"/><circle cx="85" cy="38" r="2" fill="#ff6b00"/>
+            </svg>
+          </div>
+          <h4>Breadboard</h4>
+          <p>A solderless prototyping board for connecting all electronic components during development and testing without permanent soldering.</p>
+        </div>
+
+        <div class="comp-card reveal" style="--delay:0.4s">
+          <div class="comp-icon-wrap wire-color">
+            <i class="fas fa-project-diagram"></i>
+          </div>
+          <div class="comp-img-placeholder">
+            <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 30 Q40 10 70 30 Q100 50 115 30" stroke="#ff0033" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M10 45 Q50 65 80 45 Q100 30 115 50" stroke="#39ff14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M10 60 Q35 40 65 55 Q90 68 115 55" stroke="#00d4ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <circle cx="10" cy="30" r="3" fill="#ff0033"/><circle cx="115" cy="30" r="3" fill="#ff0033"/>
+              <circle cx="10" cy="45" r="3" fill="#39ff14"/><circle cx="115" cy="50" r="3" fill="#39ff14"/>
+              <circle cx="10" cy="60" r="3" fill="#00d4ff"/><circle cx="115" cy="55" r="3" fill="#00d4ff"/>
+              <text x="60" y="12" font-size="7" fill="#aaa" text-anchor="middle" font-family="monospace">JUMPER WIRES</text>
+            </svg>
+          </div>
+          <h4>Jumper Wires</h4>
+          <p>Male-to-male and male-to-female connecting wires used to link all components on the breadboard and with the Arduino pins.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WORKING PRINCIPLE ===== -->
+  <section id="working" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag"><i class="fas fa-cogs"></i> How It Works</span>
+        <h2 class="section-title">Working <span class="accent-text">Principle</span></h2>
+        <p class="section-sub">Step-by-step breakdown of the automated parking gate system</p>
+      </div>
+      <div class="steps-container">
+        <div class="step-line"></div>
+        <div class="step reveal" style="--delay:0.1s">
+          <div class="step-num">01</div>
+          <div class="step-icon"><i class="fas fa-satellite-dish"></i></div>
+          <div class="step-content">
+            <h4>Vehicle Detection</h4>
+            <p>The ultrasonic sensor (HC-SR04) emits a high-frequency pulse. When a vehicle enters the detection range (&lt;30cm), the echo return time is measured to calculate distance.</p>
+            <div class="step-tag">HC-SR04 Sensor</div>
+          </div>
+        </div>
+        <div class="step reveal" style="--delay:0.2s">
+          <div class="step-num">02</div>
+          <div class="step-icon"><i class="fas fa-microchip"></i></div>
+          <div class="step-content">
+            <h4>Arduino Processing</h4>
+            <p>The Arduino Uno reads the distance value using <code>pulseIn()</code>. If the distance is below the threshold, it triggers gate opening logic and checks slot availability.</p>
+            <div class="step-tag">Arduino Uno</div>
+          </div>
+        </div>
+        <div class="step reveal" style="--delay:0.3s">
+          <div class="step-num">03</div>
+          <div class="step-icon"><i class="fas fa-sync-alt"></i></div>
+          <div class="step-content">
+            <h4>Gate Opens Automatically</h4>
+            <p>The servo motor rotates from 0° to 90°, raising the gate arm. After a configurable delay (e.g., 3 seconds), the servo returns to 0° to close the gate automatically.</p>
+            <div class="step-tag">SG90 Servo Motor</div>
+          </div>
+        </div>
+        <div class="step reveal" style="--delay:0.4s">
+          <div class="step-num">04</div>
+          <div class="step-icon"><i class="fas fa-tv"></i></div>
+          <div class="step-content">
+            <h4>LCD Status Update</h4>
+            <p>The LCD 16x2 display shows real-time messages: "WELCOME!" when the gate opens, "PARKING: X FREE" to show available slots, or "PARKING FULL" when at capacity.</p>
+            <div class="step-tag">LCD Display</div>
+          </div>
+        </div>
+        <div class="step reveal" style="--delay:0.5s">
+          <div class="step-num">05</div>
+          <div class="step-icon"><i class="fas fa-circle"></i></div>
+          <div class="step-content">
+            <h4>LED Availability Indicator</h4>
+            <p>Green LED glows when slots are free; Red LED activates when parking is full. Both LEDs provide instant visual feedback visible from a distance for approaching drivers.</p>
+            <div class="step-tag">LED Indicators</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CIRCUIT DIAGRAM ===== -->
+  <section id="circuit" class="section section-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag"><i class="fas fa-project-diagram"></i> Wiring</span>
+        <h2 class="section-title">Circuit <span class="accent-text">Diagram</span></h2>
+      </div>
+      <div class="circuit-wrapper reveal">
+        <div class="circuit-placeholder">
+          <div class="circuit-svg-wrap">
+            <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" class="circuit-diagram">
+              <!-- Background -->
+              <rect width="700" height="420" fill="#0a0e1a" rx="12"/>
+
+              <!-- Arduino Board -->
+              <rect x="260" y="140" width="180" height="140" rx="6" fill="#001a2e" stroke="#00d4ff" stroke-width="2"/>
+              <text x="350" y="165" font-size="11" fill="#00d4ff" text-anchor="middle" font-family="monospace" font-weight="bold">ARDUINO UNO</text>
+              <rect x="275" y="175" width="50" height="35" rx="3" fill="#003344" stroke="#00d4ff" stroke-width="1"/>
+              <text x="300" y="197" font-size="8" fill="#00d4ff" text-anchor="middle" font-family="monospace">ATmega</text>
+
+              <!-- Arduino pin labels -->
+              <text x="256" y="215" font-size="7" fill="#39ff14" text-anchor="end" font-family="monospace">D2</text>
+              <text x="256" y="228" font-size="7" fill="#39ff14" text-anchor="end" font-family="monospace">D3</text>
+              <text x="256" y="241" font-size="7" fill="#39ff14" text-anchor="end" font-family="monospace">D9</text>
+              <text x="256" y="254" font-size="7" fill="#39ff14" text-anchor="end" font-family="monospace">D10</text>
+              <text x="256" y="267" font-size="7" fill="#ff0033" text-anchor="end" font-family="monospace">D12</text>
+              <text x="444" y="215" font-size="7" fill="#39ff14" text-anchor="start" font-family="monospace">D13</text>
+              <text x="444" y="232" font-size="7" fill="#aaa" text-anchor="start" font-family="monospace">GND</text>
+              <text x="444" y="249" font-size="7" fill="#ff6b00" text-anchor="start" font-family="monospace">5V</text>
+
+              <!-- Pin dots left -->
+              <circle cx="260" cy="213" r="3" fill="#39ff14"/>
+              <circle cx="260" cy="226" r="3" fill="#39ff14"/>
+              <circle cx="260" cy="239" r="3" fill="#39ff14"/>
+              <circle cx="260" cy="252" r="3" fill="#39ff14"/>
+              <circle cx="260" cy="265" r="3" fill="#ff0033"/>
+              <!-- Pin dots right -->
+              <circle cx="440" cy="213" r="3" fill="#39ff14"/>
+              <circle cx="440" cy="230" r="3" fill="#555"/>
+              <circle cx="440" cy="247" r="3" fill="#ff6b00"/>
+
+              <!-- ===== HC-SR04 ===== -->
+              <rect x="50" y="60" width="130" height="70" rx="5" fill="#001a10" stroke="#39ff14" stroke-width="1.5"/>
+              <text x="115" y="80" font-size="9" fill="#39ff14" text-anchor="middle" font-family="monospace" font-weight="bold">HC-SR04</text>
+              <circle cx="80" cy="110" r="14" fill="#39ff1411" stroke="#39ff14" stroke-width="1.5"/>
+              <circle cx="150" cy="110" r="14" fill="#39ff1411" stroke="#39ff14" stroke-width="1.5"/>
+              <text x="80" y="114" font-size="8" fill="#39ff14" text-anchor="middle" font-family="monospace">T</text>
+              <text x="150" y="114" font-size="8" fill="#39ff14" text-anchor="middle" font-family="monospace">R</text>
+              <!-- HC-SR04 pin labels -->
+              <text x="60" y="55" font-size="7" fill="#aaa" font-family="monospace">VCC</text>
+              <text x="78" y="55" font-size="7" fill="#aaa" font-family="monospace">TRIG</text>
+              <text x="100" y="55" font-size="7" fill="#aaa" font-family="monospace">ECHO</text>
+              <text x="122" y="55" font-size="7" fill="#aaa" font-family="monospace">GND</text>
+
+              <!-- Wires HC-SR04 to Arduino -->
+              <line x1="115" y1="60" x2="115" y2="40" stroke="#ff6b00" stroke-width="1.5"/>
+              <line x1="115" y1="40" x2="440" y2="40" stroke="#ff6b00" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <line x1="440" y1="40" x2="440" y2="247" stroke="#ff6b00" stroke-width="1.5"/><!-- VCC -->
+
+              <line x1="90" y1="60" x2="90" y2="30" stroke="#39ff14" stroke-width="1.5"/>
+              <line x1="90" y1="30" x2="220" y2="30" stroke="#39ff14" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <line x1="220" y1="30" x2="220" y2="213" stroke="#39ff14" stroke-width="1.5"/>
+              <line x1="220" y1="213" x2="260" y2="213" stroke="#39ff14" stroke-width="1.5"/><!-- TRIG->D2 -->
+
+              <line x1="105" y1="60" x2="105" y2="20" stroke="#00d4ff" stroke-width="1.5"/>
+              <line x1="105" y1="20" x2="230" y2="20" stroke="#00d4ff" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <line x1="230" y1="20" x2="230" y2="226" stroke="#00d4ff" stroke-width="1.5"/>
+              <line x1="230" y1="226" x2="260" y2="226" stroke="#00d4ff" stroke-width="1.5"/><!-- ECHO->D3 -->
+
+              <!-- ===== SERVO ===== -->
+              <rect x="50" y="200" width="110" height="80" rx="5" fill="#1a0a00" stroke="#ff6b00" stroke-width="1.5"/>
+              <text x="105" y="220" font-size="9" fill="#ff6b00" text-anchor="middle" font-family="monospace" font-weight="bold">SG90 SERVO</text>
+              <circle cx="105" cy="255" r="16" fill="#ff6b0022" stroke="#ff6b00" stroke-width="1.5"/>
+              <line x1="105" y1="255" x2="117" y2="244" stroke="#ff6b00" stroke-width="3" stroke-linecap="round"/>
+              <!-- servo wires -->
+              <line x1="65" y1="280" x2="65" y2="300" stroke="#aaa" stroke-width="1.5"/>
+              <line x1="65" y1="300" x2="240" y2="300" stroke="#aaa" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <line x1="240" y1="300" x2="240" y2="232" stroke="#aaa" stroke-width="1.5"/>
+              <line x1="240" y1="232" x2="260" y2="232" stroke="#aaa" stroke-width="1.5"/><!-- GND -->
+
+              <line x1="80" y1="280" x2="80" y2="310" stroke="#ff6b00" stroke-width="1.5"/>
+              <line x1="80" y1="310" x2="250" y2="310" stroke="#ff6b00" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <line x1="250" y1="310" x2="250" y2="249" stroke="#ff6b00" stroke-width="1.5"/>
+              <line x1="250" y1="249" x2="440" y2="249" stroke="#ff6b00" stroke-width="1.5"/><!-- VCC 5V -->
+
+              <line x1="95" y1="280" x2="95" y2="320" stroke="#39ff14" stroke-width="1.5"/>
+              <line x1="95" y1="320" x2="245" y2="320" stroke="#39ff14" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <line x1="245" y1="320" x2="245" y2="239" stroke="#39ff14" stroke-width="1.5"/>
+              <line x1="245" y1="239" x2="260" y2="239" stroke="#39ff14" stroke-width="1.5"/><!-- Signal D9 -->
+
+              <!-- ===== LCD ===== -->
+              <rect x="490" y="60" width="180" height="80" rx="5" fill="#00101a" stroke="#00d4ff" stroke-width="1.5"/>
+              <text x="580" y="80" font-size="9" fill="#00d4ff" text-anchor="middle" font-family="monospace" font-weight="bold">LCD 16x2 I2C</text>
+              <rect x="505" y="88" width="150" height="40" rx="2" fill="#001a10"/>
+              <text x="580" y="104" font-size="7" fill="#39ff14" text-anchor="middle" font-family="monospace">WELCOME!</text>
+              <text x="580" y="116" font-size="7" fill="#39ff14" text-anchor="middle" font-family="monospace">PARKING: 3 FREE</text>
+
+              <!-- LCD wires -->
+              <line x1="490" y1="100" x2="460" y2="100" stroke="#00d4ff" stroke-width="1.5"/>
+              <line x1="460" y1="100" x2="460" y2="213" stroke="#00d4ff" stroke-width="1.5"/>
+              <line x1="460" y1="213" x2="440" y2="213" stroke="#00d4ff" stroke-width="1.5"/><!-- SDA D13 -->
+
+              <line x1="490" y1="115" x2="465" y2="115" stroke="#ff6b00" stroke-width="1.5"/>
+              <line x1="465" y1="115" x2="465" y2="230" stroke="#ff6b00" stroke-width="1.5"/>
+              <line x1="465" y1="230" x2="440" y2="230" stroke="#ff6b00" stroke-width="1.5"/><!-- SCL GND used as placeholder -->
+
+              <!-- ===== LEDs ===== -->
+              <text x="520" y="200" font-size="9" fill="#ff0033" font-family="monospace" font-weight="bold">RED LED</text>
+              <ellipse cx="565" cy="220" rx="12" ry="15" fill="#ff003322" stroke="#ff0033" stroke-width="1.5"/>
+              <line x1="557" y1="235" x2="553" y2="255" stroke="#ff0033" stroke-width="1.5"/>
+              <line x1="573" y1="235" x2="577" y2="255" stroke="#555" stroke-width="1.5"/>
+              <line x1="553" y1="255" x2="440" y2="255" stroke="#ff0033" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <line x1="440" y1="255" x2="440" y2="265" stroke="#ff0033" stroke-width="1.5"/>
+              <line x1="260" y1="265" x2="200" y2="265" stroke="#ff0033" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <line x1="200" y1="265" x2="200" y2="330" stroke="#ff0033" stroke-width="1.5"/>
+              <line x1="200" y1="330" x2="555" y2="330" stroke="#ff0033" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <line x1="555" y1="330" x2="555" y2="255" stroke="#ff0033" stroke-width="1.5"/>
+
+              <text x="600" y="200" font-size="9" fill="#39ff14" font-family="monospace" font-weight="bold">GREEN LED</text>
+              <ellipse cx="635" cy="220" rx="12" ry="15" fill="#39ff1422" stroke="#39ff14" stroke-width="1.5"/>
+              <line x1="627" y1="235" x2="623" y2="255" stroke="#39ff14" stroke-width="1.5"/>
+              <line x1="643" y1="235" x2="647" y2="255" stroke="#555" stroke-width="1.5"/>
+              <line x1="625" y1="255" x2="455" y2="255" stroke="#39ff14" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+              <!-- Labels -->
+              <text x="350" y="390" font-size="9" fill="#555" text-anchor="middle" font-family="monospace">Smart Parking System — Circuit Diagram (Schematic)</text>
+            </svg>
+          </div>
+          <p class="circuit-caption">
+            <i class="fas fa-info-circle"></i>
+            Schematic connection diagram showing wiring between Arduino Uno, HC-SR04 sensor, SG90 servo, LCD 16x2, and indicator LEDs.
+            Replace this with your Fritzing export for the final submission.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ARDUINO CODE SECTION ===== -->
+  <section id="code" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag"><i class="fas fa-code"></i> Source Code</span>
+        <h2 class="section-title">Arduino <span class="accent-text">Code</span></h2>
+        <p class="section-sub">Complete working sketch for the Smart Parking System</p>
+      </div>
+      <div class="code-wrapper reveal">
+        <div class="code-header">
+          <div class="code-dots">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          </div>
+          <span class="code-filename"><i class="fas fa-file-code"></i> smart_parking.ino</span>
+          <button class="copy-btn" id="copyBtn" onclick="copyCode()">
+            <i class="fas fa-copy"></i> Copy Code
+          </button>
+        </div>
+        <pre class="code-block" id="codeBlock"><code><span class="c-comment">// ================================================
+// Smart Parking System using Arduino Uno
+// Components: HC-SR04, Servo, LCD 16x2, LEDs
+// Author: [Your Name] | University Project
+// ================================================</span>
+
+<span class="c-include">#include</span> <span class="c-string">&lt;Servo.h&gt;</span>
+<span class="c-include">#include</span> <span class="c-string">&lt;LiquidCrystal_I2C.h&gt;</span>
+
+<span class="c-comment">// ── Pin Definitions ──────────────────────────────</span>
+<span class="c-keyword">const int</span> TRIG_PIN  = <span class="c-num">2</span>;   <span class="c-comment">// HC-SR04 Trigger</span>
+<span class="c-keyword">const int</span> ECHO_PIN  = <span class="c-num">3</span>;   <span class="c-comment">// HC-SR04 Echo</span>
+<span class="c-keyword">const int</span> SERVO_PIN = <span class="c-num">9</span>;   <span class="c-comment">// SG90 Servo Signal</span>
+<span class="c-keyword">const int</span> GREEN_LED = <span class="c-num">10</span>;  <span class="c-comment">// Green LED (Available)</span>
+<span class="c-keyword">const int</span> RED_LED   = <span class="c-num">12</span>;  <span class="c-comment">// Red LED (Full)</span>
+
+<span class="c-comment">// ── Configuration ────────────────────────────────</span>
+<span class="c-keyword">const int</span> MAX_SLOTS    = <span class="c-num">5</span>;  <span class="c-comment">// Total parking slots</span>
+<span class="c-keyword">const int</span> DETECT_DIST  = <span class="c-num">30</span>; <span class="c-comment">// Detection threshold (cm)</span>
+<span class="c-keyword">const int</span> GATE_DELAY   = <span class="c-num">3000</span>; <span class="c-comment">// Gate open time (ms)</span>
+
+<span class="c-comment">// ── Objects ──────────────────────────────────────</span>
+Servo gateServo;
+LiquidCrystal_I2C lcd(<span class="c-num">0x27</span>, <span class="c-num">16</span>, <span class="c-num">2</span>); <span class="c-comment">// I2C address 0x27</span>
+
+<span class="c-keyword">int</span> availableSlots = MAX_SLOTS;
+
+<span class="c-comment">// ── Measure Distance (cm) ────────────────────────</span>
+<span class="c-keyword">long</span> <span class="c-fn">getDistance</span>() {
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(<span class="c-num">2</span>);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(<span class="c-num">10</span>);
+  digitalWrite(TRIG_PIN, LOW);
+
+  <span class="c-keyword">long</span> duration = pulseIn(ECHO_PIN, HIGH);
+  <span class="c-keyword">return</span> duration * <span class="c-num">0.034</span> / <span class="c-num">2</span>; <span class="c-comment">// Convert to cm</span>
+}
+
+<span class="c-comment">// ── Open Parking Gate ────────────────────────────</span>
+<span class="c-keyword">void</span> <span class="c-fn">openGate</span>() {
+  gateServo.write(<span class="c-num">90</span>);  <span class="c-comment">// Rotate to open position</span>
+  delay(GATE_DELAY);    <span class="c-comment">// Hold open</span>
+  gateServo.write(<span class="c-num">0</span>);   <span class="c-comment">// Return to closed</span>
+}
+
+<span class="c-comment">// ── Update LCD Display ───────────────────────────</span>
+<span class="c-keyword">void</span> <span class="c-fn">updateLCD</span>() {
+  lcd.clear();
+  <span class="c-keyword">if</span> (availableSlots > <span class="c-num">0</span>) {
+    lcd.setCursor(<span class="c-num">0</span>, <span class="c-num">0</span>); lcd.print(<span class="c-string">"  WELCOME!      "</span>);
+    lcd.setCursor(<span class="c-num">0</span>, <span class="c-num">1</span>); lcd.print(<span class="c-string">"SLOTS FREE: "</span>);
+    lcd.print(availableSlots);
+  } <span class="c-keyword">else</span> {
+    lcd.setCursor(<span class="c-num">0</span>, <span class="c-num">0</span>); lcd.print(<span class="c-string">"  PARKING FULL  "</span>);
+    lcd.setCursor(<span class="c-num">0</span>, <span class="c-num">1</span>); lcd.print(<span class="c-string">"  SORRY!        "</span>);
+  }
+}
+
+<span class="c-comment">// ── Update LED Indicators ────────────────────────</span>
+<span class="c-keyword">void</span> <span class="c-fn">updateLEDs</span>() {
+  <span class="c-keyword">if</span> (availableSlots > <span class="c-num">0</span>) {
+    digitalWrite(GREEN_LED, HIGH);  <span class="c-comment">// Slots available</span>
+    digitalWrite(RED_LED,   LOW);
+  } <span class="c-keyword">else</span> {
+    digitalWrite(GREEN_LED, LOW);   <span class="c-comment">// Parking full</span>
+    digitalWrite(RED_LED,   HIGH);
+  }
+}
+
+<span class="c-comment">// ── Setup ─────────────────────────────────────────</span>
+<span class="c-keyword">void</span> <span class="c-fn">setup</span>() {
+  Serial.begin(<span class="c-num">9600</span>);
+
+  <span class="c-comment">// Pin modes</span>
+  pinMode(TRIG_PIN,  OUTPUT);
+  pinMode(ECHO_PIN,  INPUT);
+  pinMode(GREEN_LED, OUTPUT);
+  pinMode(RED_LED,   OUTPUT);
+
+  <span class="c-comment">// Initialize servo</span>
+  gateServo.attach(SERVO_PIN);
+  gateServo.write(<span class="c-num">0</span>);   <span class="c-comment">// Start closed</span>
+
+  <span class="c-comment">// Initialize LCD</span>
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(<span class="c-num">3</span>, <span class="c-num">0</span>); lcd.print(<span class="c-string">"SMART"</span>);
+  lcd.setCursor(<span class="c-num">2</span>, <span class="c-num">1</span>); lcd.print(<span class="c-string">"PARKING"</span>);
+  delay(<span class="c-num">2000</span>);
+
+  updateLCD();
+  updateLEDs();
+}
+
+<span class="c-comment">// ── Main Loop ─────────────────────────────────────</span>
+<span class="c-keyword">void</span> <span class="c-fn">loop</span>() {
+  <span class="c-keyword">long</span> dist = getDistance();
+  Serial.print(<span class="c-string">"Distance: "</span>);
+  Serial.print(dist);
+  Serial.println(<span class="c-string">" cm"</span>);
+
+  <span class="c-comment">// Vehicle detected within range</span>
+  <span class="c-keyword">if</span> (dist > <span class="c-num">0</span> && dist &lt; DETECT_DIST) {
+    <span class="c-keyword">if</span> (availableSlots > <span class="c-num">0</span>) {
+      availableSlots--;      <span class="c-comment">// Occupy one slot</span>
+      openGate();            <span class="c-comment">// Open the gate</span>
+      updateLCD();           <span class="c-comment">// Update display</span>
+      updateLEDs();          <span class="c-comment">// Update LEDs</span>
+      delay(<span class="c-num">1000</span>);          <span class="c-comment">// Debounce</span>
+    } <span class="c-keyword">else</span> {
+      <span class="c-comment">// Parking full - do not open</span>
+      updateLCD();
+      delay(<span class="c-num">2000</span>);
+    }
+  }
+
+  delay(<span class="c-num">200</span>); <span class="c-comment">// Loop delay</span>
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery" class="section section-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag"><i class="fas fa-images"></i> Gallery</span>
+        <h2 class="section-title">Project <span class="accent-text">Gallery</span></h2>
+        <p class="section-sub">Visual documentation of the build process</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal" style="--delay:0.1s">
+          <div class="gallery-img-ph gi1">
+            <div class="gi-overlay"><i class="fas fa-microchip"></i><span>Arduino Board</span></div>
+          </div>
+          <p>Arduino Uno Microcontroller</p>
+        </div>
+        <div class="gallery-item reveal" style="--delay:0.15s">
+          <div class="gallery-img-ph gi2">
+            <div class="gi-overlay"><i class="fas fa-grip-horizontal"></i><span>Breadboard Wiring</span></div>
+          </div>
+          <p>Breadboard Circuit Setup</p>
+        </div>
+        <div class="gallery-item reveal" style="--delay:0.2s">
+          <div class="gallery-img-ph gi3">
+            <div class="gi-overlay"><i class="fas fa-parking"></i><span>Gate Prototype</span></div>
+          </div>
+          <p>Parking Gate Prototype</p>
+        </div>
+        <div class="gallery-item reveal" style="--delay:0.25s">
+          <div class="gallery-img-ph gi4">
+            <div class="gi-overlay"><i class="fas fa-vials"></i><span>Testing Phase</span></div>
+          </div>
+          <p>System Testing & Debugging</p>
+        </div>
+        <div class="gallery-item reveal" style="--delay:0.3s">
+          <div class="gallery-img-ph gi5">
+            <div class="gi-overlay"><i class="fas fa-satellite-dish"></i><span>Sensor Module</span></div>
+          </div>
+          <p>HC-SR04 Ultrasonic Sensor</p>
+        </div>
+        <div class="gallery-item reveal" style="--delay:0.35s">
+          <div class="gallery-img-ph gi6">
+            <div class="gi-overlay"><i class="fas fa-tv"></i><span>LCD Display</span></div>
+          </div>
+          <p>LCD 16x2 in Action</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== APPLICATIONS ===== -->
+  <section id="applications" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag"><i class="fas fa-map-marked-alt"></i> Real World</span>
+        <h2 class="section-title">Project <span class="accent-text">Applications</span></h2>
+      </div>
+      <div class="app-grid">
+        <div class="app-card reveal" style="--delay:0.1s">
+          <div class="app-icon"><i class="fas fa-shopping-cart"></i></div>
+          <h4>Shopping Malls</h4>
+          <p>Automate multi-level parking gates in commercial complexes to handle high vehicle volumes without manual operators.</p>
+        </div>
+        <div class="app-card reveal" style="--delay:0.2s">
+          <div class="app-icon"><i class="fas fa-city"></i></div>
+          <h4>Smart City Parking</h4>
+          <p>Integrate with city-wide IoT infrastructure for centralized parking management and real-time slot availability maps.</p>
+        </div>
+        <div class="app-card reveal" style="--delay:0.3s">
+          <div class="app-icon"><i class="fas fa-building"></i></div>
+          <h4>Apartment Complexes</h4>
+          <p>Provide residents with seamless automated entry/exit while tracking available visitor parking slots.</p>
+        </div>
+        <div class="app-card reveal" style="--delay:0.4s">
+          <div class="app-icon"><i class="fas fa-briefcase"></i></div>
+          <h4>Office Buildings</h4>
+          <p>Manage employee and visitor parking efficiently, reducing congestion during peak entry/exit hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ADVANTAGES ===== -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag"><i class="fas fa-star"></i> Benefits</span>
+        <h2 class="section-title">Project <span class="accent-text">Advantages</span></h2>
+      </div>
+      <div class="adv-grid">
+        <div class="adv-item reveal" style="--delay:0.1s">
+          <div class="adv-icon"><i class="fas fa-bolt"></i></div>
+          <div>
+            <h4>Automatic Gate Control</h4>
+            <p>Gates open and close without any manual intervention, operating 24/7 without fatigue or human error.</p>
+          </div>
+        </div>
+        <div class="adv-item reveal" style="--delay:0.15s">
+          <div class="adv-icon"><i class="fas fa-user-minus"></i></div>
+          <div>
+            <h4>Reduced Human Effort</h4>
+            <p>Eliminates the need for parking attendants, significantly reducing operational and labor costs.</p>
+          </div>
+        </div>
+        <div class="adv-item reveal" style="--delay:0.2s">
+          <div class="adv-icon"><i class="fas fa-satellite-dish"></i></div>
+          <div>
+            <h4>Efficient Vehicle Detection</h4>
+            <p>Ultrasonic sensors provide accurate, reliable detection in all lighting conditions — day or night.</p>
+          </div>
+        </div>
+        <div class="adv-item reveal" style="--delay:0.25s">
+          <div class="adv-icon"><i class="fas fa-traffic-light"></i></div>
+          <div>
+            <h4>Improved Traffic Flow</h4>
+            <p>Faster gate response times reduce queuing and improve the overall flow of vehicles in and out.</p>
+          </div>
+        </div>
+        <div class="adv-item reveal" style="--delay:0.3s">
+          <div class="adv-icon"><i class="fas fa-dollar-sign"></i></div>
+          <div>
+            <h4>Low Cost Solution</h4>
+            <p>Built with affordable, widely available Arduino ecosystem components — ideal for small to medium deployments.</p>
+          </div>
+        </div>
+        <div class="adv-item reveal" style="--delay:0.35s">
+          <div class="adv-icon"><i class="fas fa-expand-arrows-alt"></i></div>
+          <div>
+            <h4>Scalable Design</h4>
+            <p>Multiple sensors and zones can be added to expand the system as parking facility size grows.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COST TABLE ===== -->
+  <section id="cost" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag"><i class="fas fa-receipt"></i> Budget</span>
+        <h2 class="section-title">Component <span class="accent-text">Cost Table</span></h2>
+        <p class="section-sub">Estimated component costs for the prototype build</p>
+      </div>
+      <div class="table-wrapper reveal">
+        <table class="cost-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Component</th>
+              <th>Quantity</th>
+              <th>Unit Price</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><i class="fas fa-microchip"></i> Arduino Uno R3</td><td>1</td><td>$12.00</td><td>$12.00</td></tr>
+            <tr><td>2</td><td><i class="fas fa-satellite-dish"></i> HC-SR04 Ultrasonic Sensor</td><td>2</td><td>$1.50</td><td>$3.00</td></tr>
+            <tr><td>3</td><td><i class="fas fa-sync-alt"></i> SG90 Servo Motor</td><td>1</td><td>$3.00</td><td>$3.00</td></tr>
+            <tr><td>4</td><td><i class="fas fa-tv"></i> LCD 16x2 with I2C Module</td><td>1</td><td>$4.00</td><td>$4.00</td></tr>
+            <tr><td>5</td><td><i class="fas fa-circle" style="color:#ff0033"></i> Red LED</td><td>2</td><td>$0.10</td><td>$0.20</td></tr>
+            <tr><td>6</td><td><i class="fas fa-circle" style="color:#39ff14"></i> Green LED</td><td>2</td><td>$0.10</td><td>$0.20</td></tr>
+            <tr><td>7</td><td><i class="fas fa-grip-horizontal"></i> Breadboard (830 tie-points)</td><td>1</td><td>$2.50</td><td>$2.50</td></tr>
+            <tr><td>8</td><td><i class="fas fa-project-diagram"></i> Jumper Wires (set)</td><td>1</td><td>$1.50</td><td>$1.50</td></tr>
+            <tr><td>9</td><td><i class="fas fa-plug"></i> USB Cable (Type B)</td><td>1</td><td>$1.00</td><td>$1.00</td></tr>
+            <tr><td>10</td><td><i class="fas fa-box"></i> Resistors (220Ω set)</td><td>5</td><td>$0.05</td><td>$0.25</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4"><strong>Total Estimated Cost</strong></td>
+              <td><strong class="accent-text">$27.65</strong></td>
+            </tr>
+          </tfoot>
+        </table>
+        <p class="table-note"><i class="fas fa-info-circle"></i> Prices are approximate and may vary by region and supplier.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo"><span class="logo-icon"><i class="fas fa-microchip"></i></span><span class="logo-text">SmartPark<span class="accent">.</span></span></div>
+          <p>An Arduino-based automated parking gate system developed as a university engineering project — demonstrating IoT and embedded systems concepts.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="#about">About Project</a></li>
+            <li><a href="#components">Components</a></li>
+            <li><a href="#working">Working Principle</a></li>
+            <li><a href="#circuit">Circuit Diagram</a></li>
+            <li><a href="#code">Arduino Code</a></li>
+            <li><a href="#applications">Applications</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h5>Contact</h5>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:student@university.edu">student@university.edu</a></p>
+          <p><i class="fas fa-university"></i> Department of Electronics Engineering</p>
+          <p><i class="fas fa-calendar"></i> Academic Year 2024–2025</p>
+          <div class="footer-badge">
+            <i class="fas fa-award"></i> University Engineering Project
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Smart Parking System Project. Built with <i class="fas fa-heart" style="color:#ff0033"></i> using Arduino Uno.</p>
+        <p>Designed for educational purposes only.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
